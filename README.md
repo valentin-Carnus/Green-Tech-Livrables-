@@ -1,109 +1,50 @@
-# Sujet_Greentech_S3 · GreenTech DPE
+# Sujet_Greentech_S3
 
-Rapport Power BI sur la performance énergétique des logements en Nouvelle-Aquitaine, réalisé pour **Enedis** par **GreenTech Solutions** (société de service fictive).
-Projet BUT SD 2, ressource R3.01 Reporting, semestre 3 (2026).
-
-## Contexte
-
-Avec la hausse des prix de l'énergie, la sobriété énergétique est au cœur des préoccupations. Enedis souhaite un état des lieux de la performance énergétique des logements.
-
-Le rapport s'appuie sur les **diagnostics de performance énergétique (DPE)** et présente trois niveaux d'analyse : la **Nouvelle-Aquitaine**, la **Haute-Vienne** et une **commune au choix** (Arnac-la-Poste par défaut).
-
-L'indicateur central est la **part de passoires thermiques** (logements classés F ou G), qui permet de repérer les territoires où les rénovations sont les plus urgentes.
+Rapport Power BI sur la performance énergétique des logements (DPE) en Nouvelle-Aquitaine, en Haute-Vienne et à Arnac-la-Poste, réalisé pour le client Enedis. Projet SD2 Reporting 2026, IUT Lumière Lyon 2.
 
 ## Liens
 
-| Livrable | Lien |
-|---|---|
-| Rapport publié sur Power BI en ligne | _à compléter_ |
-| Maquette (Figma / Canva) | _à compléter_ |
-| Vidéo de démonstration (YouTube, privée) | _à compléter_ |
+- Application Power BI Online : *à compléter*
+- Maquette Figma : *à compléter* (sources dans `maquette/`)
+- Vidéo de démonstration (YouTube, privée) : *à compléter*
+
+## Chiffres clés (logements existants)
+
+| Territoire | DPE réalisés | Passoires (F et G) | Facture énergie moyenne |
+|---|---|---|---|
+| Nouvelle-Aquitaine | 1 332 388 | 8,7 % | 1 880 € par an |
+| Haute-Vienne | 94 877 | 11,8 % | 2 011 € par an |
+| Arnac-la-Poste | 113 | 27,4 % | 2 654 € par an |
+
+## Ouvrir le rapport
+
+1. Ouvrir `powerbi/GreenTech_DPE.pbix` dans Power BI Desktop (ou `powerbi/GreenTech_DPE.pbip`, la version en fichiers texte).
+2. Mettre à jour le paramètre `DossierDonnees` avec le chemin du dossier `data/` sur votre ordinateur : Transformer les données > Gérer les paramètres. Le chemin enregistré est celui de l'ordinateur où le rapport a été créé.
+3. Cliquer sur **Actualiser**.
 
 ## Contenu du dépôt
 
-```
-Sujet_Greentech_S3/
-├── README.md
-├── powerbi/
-│   ├── GreenTech_DPE.pbix              Rapport Power BI (fichier unique)
-│   ├── GreenTech_DPE.pbip              Format projet, lisible dans Git
-│   ├── GreenTech_DPE.SemanticModel/    Modèle sémantique (TMDL)
-│   └── GreenTech_DPE.Report/           Définition du rapport
-├── data/                               Fichiers CSV sources
-├── docs/
-│   ├── Documentation_technique.pdf     Orientée développeur (3 pages)
-│   ├── Documentation_fonctionnelle.pdf Orientée utilisateur (3 pages)
-│   └── perf_analyseur.json             Export de l'Analyseur de performances
-└── maquette/                           Export de la maquette
-```
-
-_Adaptez l'arborescence à l'état réel du dépôt._
-
-## Le rapport en bref
-
-Le rapport compte **5 pages et 1 infobulle**, avec un menu de navigation commun :
-
-| Page | Rôle |
+| Dossier | Contenu |
 |---|---|
-| **Accueil** | Vue d'ensemble des trois niveaux et message « À retenir » |
-| **Région** | Passoires par département et par commune (carte de points) |
-| **Département** | Haute-Vienne comparée à la région, période de construction, énergie de chauffage |
-| **Commune** | Profil d'une commune et simulation de rénovation |
-| **Comparateur** | Deux communes côte à côte |
-| Infobulle | Fiche de la commune affichée au survol de la carte |
+| `data/` | les 4 fichiers CSV utilisés par le rapport |
+| `powerbi/` | le rapport : `GreenTech_DPE.pbix` et le projet `GreenTech_DPE.pbip` (modèle au format TMDL) |
+| `maquette/` | maquette HTML à importer dans Figma, charte graphique et une image par page |
+| `docs/` | documentation technique et fonctionnelle (PDF et Markdown), schéma du modèle, export de l'Analyseur de performances, planning, script de la vidéo, suivi du cahier des charges |
 
-## Fonctionnalités principales
+## Fonctionnalités
 
-- **Définition des passoires paramétrable** : F et G (officiel), E, F et G (élargi) ou G seulement (strict).
-- **Carte des communes** en nuage de points (longitude / latitude), sans dépendance à un service cartographique en ligne.
-- **Simulation de rénovation** : effet d'un programme sur le nombre de passoires, l'énergie et la facture.
-- **Comparateur de deux communes** avec phrase de synthèse générée automatiquement.
-- **Sécurité par rôles (RLS)** : Administrateur, Responsable Haute-Vienne, Responsable territorial.
-
-## Données
-
-| Fichier | Contenu |
-|---|---|
-| `dpe_haute_vienne.csv` | Un DPE par ligne en Haute-Vienne (07/2021 à 10/2026) |
-| `dpe_region_agregats.csv` | Agrégats par commune, type de logement et étiquette |
-| `dpe_region_energie.csv` | DPE par commune et énergie de chauffage |
-| `communes.csv` | Communes de Nouvelle-Aquitaine : département, population, coordonnées |
-
-Sources : **ADEME** (DPE des logements existants, Licence Ouverte, extraction du 21/10/2026), **INSEE** et **IGN** (référentiel des communes).
-
-## Architecture technique
-
-- **Power Query** : typage, suppression des doublons, traitement des valeurs vides et aberrantes, trois paramètres (`DossierDonnees`, `SeuilSurfaceMax`, `SeuilConsoMax`).
-- **Modèle sémantique** : 3 tables de faits, 6 dimensions, 58 mesures DAX, table `Date` calculée.
-- **Sécurité** : 3 rôles RLS, dont un rôle dynamique basé sur la table `Habilitations`.
-- **Performance** : diagnostic réalisé avec l'Analyseur de performances de Power BI Desktop.
-
-Le détail est dans la [documentation technique](docs/Documentation_technique.pdf).
-
-## Prise en main
-
-### Ouvrir le rapport
-1. Installer **Power BI Desktop** (Windows).
-2. Ouvrir `powerbi/GreenTech_DPE.pbix`.
-3. Si le dossier `data/` a été déplacé, modifier le paramètre `DossierDonnees` dans **Transformer les données > Gérer les paramètres**.
-
-### Mettre à jour les données
-Remplacer les quatre CSV de `data/` (mêmes noms, mêmes colonnes), puis **Accueil > Actualiser**.
-
-### Publier
-**Accueil > Publier**, choisir l'espace de travail, puis ajouter les membres de chaque rôle dans la sécurité du modèle sémantique du service Power BI.
-
-## Documentation
-
-- [Documentation fonctionnelle](docs/Documentation_fonctionnelle.pdf) : guide d'utilisation du rapport.
-- [Documentation technique](docs/Documentation_technique.pdf) : données, modèle, DAX, RLS, performances, maintenance.
+- **Standard** : import des CSV, nettoyage Power Query (doublons, valeurs manquantes, erreurs, valeurs aberrantes), mesures DAX, visuels variés, filtres, thème, navigation.
+- **Intermédiaire** : modèle en constellation (3 tables de faits, 6 dimensions), carte interactive des communes, filtre hiérarchique Région > Département > Commune, charte graphique et boutons de navigation.
+- **Expert** : comparateur de deux communes, 3 rôles de sécurité (RLS statique et dynamique), diagnostic avec l'Analyseur de performances.
 
 ## Équipe
 
-| Nom | Contribution |
+| Membre | Rôles tenus |
 |---|---|
-| _à compléter_ | _à compléter_ |
+| Prénom 1 | chef de projet, UX/UI, data analyst |
+| Prénom 2 | chef de projet, UX/UI, data analyst |
+| Prénom 3 | chef de projet, UX/UI, data analyst |
 
-## Licence et sources
+## Sources
 
-Données ADEME sous Licence Ouverte. Projet réalisé dans un cadre pédagogique.
+ADEME, DPE des logements existants et neufs (Licence Ouverte), données au 21/10/2026. Référentiel des communes INSEE/IGN.
